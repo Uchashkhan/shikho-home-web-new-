@@ -37,7 +37,7 @@
     syllabus: { path: '/student/profile?selected=1', local: 'profile-info.html?tab=syllabus' },
     login: { path: null, local: 'signup.html' }, // sign-up / profile setup from the reference
     editProfile: { path: '/student/profile', local: 'profile-info.html' }, // তোমার তথ্য tabs
-    logout: { path: null, local: 'signup.html' }, // prototype: forget the saved profile, start again
+    logout: { path: null, local: 'discover.html' }, // prototype: forget the saved profile, start again as a new student
   };
 
   const toast = document.getElementById('proto-toast');

@@ -566,6 +566,22 @@ def ai_chat_page():
     </main>'''
 
 
+def discover_page():
+    """Pre-registration discovery (new bKash users land here before sign-up): one
+    sample lesson in the watch player, class courses and a sticky CTA. Filled by discover.js."""
+    return '''<main class="dc-main" data-discover>
+      <section class="dc-video" aria-labelledby="dc-video-title" data-dc-video></section>
+      <section class="dc-courses" aria-labelledby="dc-courses-h">
+        <h2 class="dc-h" id="dc-courses-h">তোমার জন্য কোর্সসমূহ</h2>
+        <div class="chip-row h-scroll watch-chips" role="radiogroup" aria-label="ক্লাস বাছাই করো" data-dc-classes></div>
+        <div class="dc-list" data-dc-courses></div>
+      </section>
+      <div class="pi-cta dc-cta">
+        <a class="btn-primary btn-block" href="signup.html" data-dc-signup>শিখোতে শেখা শুরু করো</a>
+      </div>
+    </main>'''
+
+
 def signup_page():
     """Profile setup / sign-up (shikho-bkash reference .onboard). Behaviour in signup.js."""
     return '''<main class="onboard">

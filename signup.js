@@ -71,5 +71,19 @@
     submit.textContent = 'প্রোফাইল তৈরি হচ্ছে…';
     setTimeout(() => { location.href = 'index.html'; }, 400);
   });
+  // From the discovery page (discover.html): ?class=6..10 is preselected; a class 9/10 course also
+  // brings its group (&group=বিজ্ঞান|মানবিক|ব্যবসায় শিক্ষা) and SSC batch (&batch=2028)
+  const q = new URLSearchParams(location.search);
+  const carried = q.get('class');
+  if (CLASSES.map(String).includes(carried)) {
+    cls.value = carried; syncGroup(); renderBatch();
+    if (hasGroup(carried)) {
+      const g = GROUPS.find((x) => x.normalize('NFC') === (q.get('group') || '').normalize('NFC'));
+      if (g) group.value = g;
+      const b = batchBox.querySelector(`[data-batch-year="${Number(q.get('batch'))}"]`);
+      if (b) pickBatch(b);
+    }
+    check();
+  }
   name.focus();
 })();

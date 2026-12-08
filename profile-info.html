@@ -13,12 +13,16 @@
   <link rel="stylesheet" href="styles.css">
   <script src="data/user.js"></script>
   <script>
-    // Prototype: opening or refreshing any screen starts at registration (back/forward and in-app links don't)
+    // Prototype: opening or refreshing any screen starts the entry journey (back/forward and in-app
+    // links don't). New students (no saved profile) land on discovery; registered ones keep the
+    // existing start at registration.
     (function () {
-      if (/signup\.html$/.test(location.pathname)) return;
+      if (/(signup|discover)\.html$/.test(location.pathname)) return;
       var nav = performance.getEntriesByType('navigation')[0];
       var fromApp = document.referrer && new URL(document.referrer).origin === location.origin;
-      if (nav && (nav.type === 'reload' || (nav.type === 'navigate' && !fromApp))) location.replace('signup.html');
+      var registered = false;
+      try { registered = !!JSON.parse(localStorage.getItem('shikho-profile') || 'null'); } catch (e) { /* storage blocked */ }
+      if (nav && (nav.type === 'reload' || (nav.type === 'navigate' && !fromApp))) location.replace(registered ? 'signup.html' : 'discover.html' + location.search);
     })();
   </script>
   <script>
