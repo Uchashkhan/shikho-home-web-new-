@@ -1474,29 +1474,82 @@ html[data-plan="free"] .mc-section--mine { display: none; } /* a free student ha
 .pd-total { display: flex; justify-content: space-between; margin: 0; color: var(--fold-charcoal); font: 600 16px/24px var(--font-fold); }
 .pd-enroll-btn { height: 44px; }
 
-/* ---------- Pre-registration discovery (discover.html): class chips, sample lesson, courses, sticky CTA ---------- */
-.dc-main { padding-bottom: calc(68px + 24px + env(safe-area-inset-bottom)); } /* room for the sticky CTA */
-.dc-info { padding: 12px 16px 16px; border-bottom: 1px solid var(--fold-slate); }
-.dc-info h2 { margin: 0; color: var(--fold-charcoal); font: 600 16px/24px var(--font-fold); text-wrap: balance; }
-.dc-meta { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; color: var(--fold-graphite); font: 400 12px/18px var(--font-fold); }
-.dc-meta i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-.player.dc-done::after { background: rgba(0,0,0,.72); }
-.player.dc-done .pl-top, .player.dc-done .pl-mid, .player.dc-done .pl-bottom { opacity: 0; pointer-events: none; }
-.dc-end { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; }
-.dc-end[hidden] { display: none; }
-.dc-end-h { margin: 0; color: #fff; font: 600 16px/24px var(--font-fold); text-wrap: balance; }
-.player .dc-end-replay { display: inline-flex; gap: 6px; width: auto; height: 32px; padding: 0 12px; border-radius: 999px; color: #fff; font: 500 13px/20px var(--font-fold); }
-.dc-courses { padding-top: 24px; }
-.dc-h { margin: 0; padding: 0 16px; color: var(--fold-charcoal); font: 600 16px/24px var(--font-fold); }
-/* Courses: one bordered card, rows split by dividers inset to the text */
-.dc-list { margin: 4px 0 0; background: #fff; } /* no outline: rows sit on the page, aligned to the 16px gutter like the heading and chips */
-.dc-course { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: inherit; text-decoration: none; }
-.dc-course + .dc-course::before { content: ""; position: absolute; top: 0; left: 124px; right: 16px; height: 1px; background: var(--fold-slate); }
-.dc-course img { flex: none; width: 96px; height: 54px; border-radius: 8px; object-fit: cover; background: var(--fold-slate); }
+/* ---------- Pre-registration discovery (discover.html): intro, class filter, animated lessons, courses, sticky CTA ----------
+   Spacing (9 Dec 2026 polish): one 16px side gutter; inside a group 2-10px, between groups 24px, between sections 32px.
+     intro      logo 20 from the app bar, headline 8 under it
+     filter     24 under the intro; its label 10 above the chips
+     sections   32 apart; heading, then 2 to its line, then 16 to the content
+     lessons    rows 24 apart, columns 12; thumbnail, 10, subject, 2, title
+     courses    rows 12 padded, hairlines inset to the text
+   Type: headline 20/28, section headings 18/26, card titles 14/20, labels and metadata 12-13. */
+.dc-main { padding-bottom: calc(68px + 32px + env(safe-area-inset-bottom)); } /* room for the sticky CTA */
+.dc-logo { display: block; width: 56px; height: auto; margin: 20px 16px 0; }
+.dc-hello { margin: 8px 0 0; padding: 0 16px; color: var(--fold-charcoal); font: 600 20px/28px var(--font-fold); }
+.dc-hello em { font-style: normal; color: var(--fold-cerise); }
+/* Class filter: the app's standard chips (bKash cerise when selected) */
+.dc-filter { padding: 24px 0 0; }
+.dc-classes-label { margin: 0; padding: 0 16px; color: var(--fold-dark); font: 400 13px/18px var(--font-fold); }
+.dc-filter .dc-classes { margin: 10px 0 0; padding: 0 16px; }
+.dc-sec { padding-top: 32px; }
+.dc-sec[hidden] { display: none; }
+.dc-h { margin: 0; padding: 0 16px; color: var(--fold-charcoal); font: 600 18px/26px var(--font-fold); }
+.dc-sub { margin: 2px 0 0; padding: 0 16px; color: var(--fold-graphite); font: 400 13px/18px var(--font-fold); }
+/* Animated lessons: borderless cards, the thumbnail carries the colour. The subject sits above the title so every
+   row lines up whatever the title length. The play mark sits in the corner, clear of the artwork. */
+.dc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; margin: 16px 0 0; padding: 0 16px; }
+.video-card.dc-lesson { border: 0; border-radius: 0; overflow: visible; background: none; }
+.dc-lesson .video-thumb { border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.dc-lesson .video-thumb img { border-radius: inherit; }
+.dc-lesson .video-play { left: 8px; top: auto; bottom: 8px; transform: none; width: 28px; height: 28px; border: 0; background: rgba(0,0,0,.55); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.dc-lesson .video-play svg { width: 11px; height: 11px; margin-left: 2px; }
+.dc-lesson .video-duration { top: auto; bottom: 8px; right: 8px; } /* real length (YouTube), opposite the play mark */
+.dc-lesson .video-body { gap: 2px; padding: 10px 0 0; }
+.dc-lesson .video-title { color: var(--fold-charcoal); font: 500 14px/20px var(--font-fold); }
+.dc-lesson-meta { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--fold-graphite); font: 400 12px/18px var(--font-fold); }
+.dc-lesson-meta span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-lesson-meta span:last-child { flex: none; }
+.dc-lesson-meta i { flex: none; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.dc-more { display: block; margin: 12px auto 0; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--fold-cerise); font: 600 14px/20px var(--font-fold); cursor: pointer; }
+.dc-more[hidden] { display: none; }
+/* Courses: lighter than the lessons: plain rows, smaller thumbnails, hairlines inset to the text */
+.dc-list { margin: 4px 0 0; }
+.dc-course { position: relative; display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 12px 16px; color: inherit; text-decoration: none; }
+.dc-course + .dc-course::before { content: ""; position: absolute; top: 0; left: 116px; right: 16px; height: 1px; background: var(--fold-slate); }
+.dc-course img { flex: none; width: 88px; height: 50px; border-radius: 8px; object-fit: cover; background: var(--fold-slate); }
 .dc-course-body { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
 .dc-course-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--fold-charcoal); font: 500 14px/20px var(--font-fold); }
 .dc-course-meta { overflow: hidden; color: var(--fold-graphite); font: 400 12px/18px var(--font-fold); white-space: nowrap; text-overflow: ellipsis; }
-.dc-course-end { flex: none; width: 18px; height: 18px; color: var(--fold-graphite); }
+.dc-course-end { flex: none; width: 16px; height: 16px; color: var(--fold-graphite); }
 .dc-course:active { background: var(--fold-ash); }
 @media (hover: hover) { .dc-course:hover { background: var(--fold-ash); } }
 .dc-cta .btn-block { align-items: center; justify-content: center; }
+
+/* ---------- Pre-registration lesson player (lesson.html): the real lesson, its details, the class's other lessons ---------- */
+.ls-main { padding-bottom: calc(68px + 32px + env(safe-area-inset-bottom)); }
+.ls-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.ls-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ls-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ls-frame.is-playing .ls-poster, .ls-frame.is-playing .ls-play, .ls-frame.is-playing .ls-duration { visibility: hidden; }
+.ls-play { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0 0 0 3px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; transition: transform 150ms ease; }
+.ls-play:active { transform: scale(.94); }
+.ls-frame.is-loading .ls-play { pointer-events: none; }
+.ls-frame.is-loading .ls-play svg { animation: ls-pulse 900ms ease-in-out infinite alternate; }
+@keyframes ls-pulse { to { opacity: .35; } }
+.ls-duration { top: auto; bottom: 10px; right: 10px; }
+.ls-end { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(0,0,0,.78); text-align: center; }
+.ls-end[hidden] { display: none; }
+.ls-end-h { margin: 0; color: #fff; font: 600 16px/24px var(--font-fold); text-wrap: balance; }
+.ls-end-cta { display: inline-flex; align-items: center; justify-content: center; min-width: 168px; height: 40px; padding: 0 20px; border-radius: 8px; }
+.ls-end-replay { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: #fff; font: 500 13px/20px var(--font-fold); cursor: pointer; }
+.ls-info { padding: 16px 16px 0; }
+.ls-info h1 { margin: 0; color: var(--fold-charcoal); font: 600 18px/26px var(--font-fold); text-wrap: balance; }
+.ls-info .dc-lesson-meta { margin: 4px 0 0; }
+/* Lesson and course rows: the discovery lesson card, 200px wide, scrolling sideways in the 16px gutter */
+/* Sections (details, lessons, courses) split by a hairline in the 16px gutter, 24px either side */
+.ls-sec { position: relative; margin-top: 24px; padding-top: 24px; }
+.ls-sec::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--fold-slate); }
+.ls-row { display: flex; gap: 12px; margin: 14px 0 0; padding: 0 16px 4px; }
+.ls-card { flex: none; width: 200px; }
+.ls-card .video-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ls-card .dc-lesson-meta span:first-child { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .ls-frame.is-loading .ls-play svg { animation: none; } .ls-play { transition: none; } }

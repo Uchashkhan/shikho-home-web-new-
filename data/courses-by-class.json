@@ -1,5 +1,5 @@
 {
- "source": "shikho.com/courses/class-6 … class-10 (public course API, read 2026-12-08); on-sale courses, website order, past SSC '26 batches left out",
+ "source": "shikho.com/courses/class-6 … class-10 and /courses/hsc (public course API, read 2026-12-08); on-sale courses, website order, past SSC '26 batches left out; HSC read 2026-12-09, HSC '26 batches left out",
  "classes": {
   "6": [
    {
@@ -394,6 +394,241 @@
     "year": 2027,
     "section": "একাডেমিক প্রোগ্রাম",
     "url": "https://shikho.com/academic-program/c10-ssc-27-business-studies"
+   },
+   {
+    "title": "স্পোকেন ইংলিশ - ইংরেজির ভয়, করো জয়!",
+    "meta": "ক্লাস ৬-১০ · ফ্রি কোর্স",
+    "thumb": "assets/live/sc-spoken-english-c6-c10.webp",
+    "free": true,
+    "cls": null,
+    "group": null,
+    "year": null,
+    "section": "ইংরেজি শেখার কোর্স",
+    "url": "https://shikho.com/academic-program/spoken-english-c6-c10"
+   },
+   {
+    "title": "Think AI",
+    "meta": "ক্লাস ৬-১০ · ফ্রি কোর্স",
+    "thumb": "assets/live/sc-thinkai-learning-module.webp",
+    "free": true,
+    "cls": null,
+    "group": null,
+    "year": null,
+    "section": "AI শেখার মডিউল",
+    "url": "https://shikho.com/academic-program/thinkai-learning-module"
+   }
+  ],
+  "hsc": [
+   {
+    "title": "লক্ষ্য জিপিএ-৫ HSC ’27 বিজ্ঞান - রিভিশন + মডেল টেস্ট",
+    "meta": "HSC ’২৭",
+    "thumb": "assets/live/sc-hsc-27-science-rev-mt.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": "বিজ্ঞান",
+    "year": 2027,
+    "section": "বোর্ড পরীক্ষার প্রস্তুতি",
+    "url": "https://shikho.com/academic-program/hsc-27-science-rev-mt"
+   },
+   {
+    "title": "লক্ষ্য জিপিএ-৫ HSC ’27 মানবিক - রিভিশন + মডেল টেস্ট",
+    "meta": "HSC ’২৭",
+    "thumb": "assets/live/sc-hsc-27-humanities-rev-mt.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": "মানবিক",
+    "year": 2027,
+    "section": "বোর্ড পরীক্ষার প্রস্তুতি",
+    "url": "https://shikho.com/academic-program/hsc-27-humanities-rev-mt"
+   },
+   {
+    "title": "লক্ষ্য জিপিএ-৫ HSC ’27 কমন - রিভিশন + মডেল টেস্ট",
+    "meta": "HSC ’২৭",
+    "thumb": "assets/live/sc-hsc-27-common-rev-mt.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": null,
+    "year": 2027,
+    "section": "বোর্ড পরীক্ষার প্রস্তুতি",
+    "url": "https://shikho.com/academic-program/hsc-27-common-rev-mt"
+   },
+   {
+    "title": "HSC '27 - প্রি-মেডিকেল + ভার্সিটি ম্যাথ",
+    "meta": "HSC ’২৭",
+    "thumb": "assets/live/sc-hsc-27-medical.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": "বিজ্ঞান",
+    "year": 2027,
+    "section": "এডমিশন প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/hsc-27-medical"
+   },
+   {
+    "title": "HSC '27 - প্রি-ইঞ্জিনিয়ারিং + Biology",
+    "meta": "HSC ’২৭",
+    "thumb": "assets/live/sc-pre-engineering-biology-hsc-27.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": "বিজ্ঞান",
+    "year": 2027,
+    "section": "এডমিশন প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/pre-engineering-biology-hsc-27"
+   },
+   {
+    "title": "HSC '27 - প্রি-ভার্সিটি খ + গুচ্ছ",
+    "meta": "HSC ’২৭",
+    "thumb": "assets/live/sc-pre-varsity-b-gst-hsc-27.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": null,
+    "year": 2027,
+    "section": "এডমিশন প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/pre-varsity-b-gst-hsc-27"
+   },
+   {
+    "title": "ক্লাস ১১ - HSC '28 বিজ্ঞান",
+    "meta": "HSC ’২৮",
+    "thumb": "assets/live/sc-hsc-28-science.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": "বিজ্ঞান",
+    "year": 2028,
+    "section": "একাডেমিক প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/hsc-28-science"
+   },
+   {
+    "title": "ক্লাস ১১ - HSC '28 মানবিক",
+    "meta": "HSC ’২৮",
+    "thumb": "assets/live/sc-hsc-28-humanities.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": "মানবিক",
+    "year": 2028,
+    "section": "একাডেমিক প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/hsc-28-humanities"
+   },
+   {
+    "title": "ক্লাস ১১ - HSC '28 (কমন)",
+    "meta": "HSC ’২৮",
+    "thumb": "assets/live/sc-hsc-28-common.webp",
+    "free": false,
+    "cls": "hsc",
+    "group": null,
+    "year": 2028,
+    "section": "একাডেমিক প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/hsc-28-common"
+   },
+   {
+    "title": "Think AI",
+    "meta": "ফ্রি কোর্স",
+    "thumb": "assets/live/sc-thinkai-learning-module.webp",
+    "free": true,
+    "cls": null,
+    "group": null,
+    "year": null,
+    "section": "AI শেখার মডিউল",
+    "url": "https://shikho.com/academic-program/thinkai-learning-module"
+   }
+  ],
+  "ssc": [
+   {
+    "title": "লক্ষ্য জিপিএ-৫ SSC ’27 বিজ্ঞান - রিভিশন + মডেল টেস্ট",
+    "meta": "ক্লাস ১০ · SSC ’২৭",
+    "thumb": "assets/live/sc-ssc-27-science-rev-mt.webp",
+    "free": false,
+    "cls": "10",
+    "group": "বিজ্ঞান",
+    "year": 2027,
+    "section": "বোর্ড পরীক্ষার প্রস্তুতি",
+    "url": "https://shikho.com/academic-program/ssc-27-science-rev-mt"
+   },
+   {
+    "title": "লক্ষ্য জিপিএ-৫ SSC ’27 মানবিক - রিভিশন + মডেল টেস্ট",
+    "meta": "ক্লাস ১০ · SSC ’২৭",
+    "thumb": "assets/live/sc-ssc-27-hum-rev-mt.webp",
+    "free": false,
+    "cls": "10",
+    "group": "মানবিক",
+    "year": 2027,
+    "section": "বোর্ড পরীক্ষার প্রস্তুতি",
+    "url": "https://shikho.com/academic-program/ssc-27-hum-rev-mt"
+   },
+   {
+    "title": "লক্ষ্য জিপিএ-৫ SSC ’27 কমন - রিভিশন + মডেল টেস্ট",
+    "meta": "ক্লাস ১০ · SSC ’২৭",
+    "thumb": "assets/live/sc-ssc-27-common-rev-mt.webp",
+    "free": false,
+    "cls": "10",
+    "group": null,
+    "year": 2027,
+    "section": "বোর্ড পরীক্ষার প্রস্তুতি",
+    "url": "https://shikho.com/academic-program/ssc-27-common-rev-mt"
+   },
+   {
+    "title": "ক্লাস ১০ - SSC '27 বিজ্ঞান",
+    "meta": "ক্লাস ১০ · SSC ’২৭",
+    "thumb": "assets/live/sc-ssc-27-science.webp",
+    "free": false,
+    "cls": "10",
+    "group": "বিজ্ঞান",
+    "year": 2027,
+    "section": "একাডেমিক প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/ssc-27-science"
+   },
+   {
+    "title": "ক্লাস ১০ - SSC '27 মানবিক",
+    "meta": "ক্লাস ১০ · SSC ’২৭",
+    "thumb": "assets/live/sc-class-10-ssc-27-humanities.webp",
+    "free": false,
+    "cls": "10",
+    "group": "মানবিক",
+    "year": 2027,
+    "section": "একাডেমিক প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/class-10-ssc-27-humanities"
+   },
+   {
+    "title": "ক্লাস ১০ - SSC '27 ব্যবসায় শিক্ষা",
+    "meta": "ক্লাস ১০ · SSC ’২৭",
+    "thumb": "assets/live/sc-c10-ssc-27-business-studies.webp",
+    "free": false,
+    "cls": "10",
+    "group": "ব্যবসায় শিক্ষা",
+    "year": 2027,
+    "section": "একাডেমিক প্রোগ্রাম",
+    "url": "https://shikho.com/academic-program/c10-ssc-27-business-studies"
+   },
+   {
+    "title": "ক্লাস ৯ - SSC '28 বিজ্ঞান",
+    "meta": "ক্লাস ৯ · SSC ’২৮",
+    "thumb": "assets/live/sc-ssc-28-science.webp",
+    "free": false,
+    "cls": "9",
+    "group": "বিজ্ঞান",
+    "year": 2028,
+    "section": "একাডেমিক প্রোগ্রাম - SSC'28",
+    "url": "https://shikho.com/academic-program/ssc-28-science"
+   },
+   {
+    "title": "ক্লাস ৯ - SSC '28 মানবিক",
+    "meta": "ক্লাস ৯ · SSC ’২৮",
+    "thumb": "assets/live/sc-ssc-28-humanities.webp",
+    "free": false,
+    "cls": "9",
+    "group": "মানবিক",
+    "year": 2028,
+    "section": "একাডেমিক প্রোগ্রাম - SSC'28",
+    "url": "https://shikho.com/academic-program/ssc-28-humanities"
+   },
+   {
+    "title": "ক্লাস ৯ - SSC '28 ব্যবসায় শিক্ষা",
+    "meta": "ক্লাস ৯ · SSC ’২৮",
+    "thumb": "assets/live/sc-c9-ssc-28-business-studies.webp",
+    "free": false,
+    "cls": "9",
+    "group": "ব্যবসায় শিক্ষা",
+    "year": 2028,
+    "section": "একাডেমিক প্রোগ্রাম - SSC'28",
+    "url": "https://shikho.com/academic-program/c9-ssc-28-business-studies"
    },
    {
     "title": "স্পোকেন ইংলিশ - ইংরেজির ভয়, করো জয়!",

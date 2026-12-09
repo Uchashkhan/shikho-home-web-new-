@@ -567,17 +567,49 @@ def ai_chat_page():
 
 
 def discover_page():
-    """Pre-registration discovery (new bKash users land here before sign-up): one
-    sample lesson in the watch player, class courses and a sticky CTA. Filled by discover.js."""
+    """Pre-registration discovery (new bKash users land here before sign-up): a short welcome, one class
+    filter driving the animated lessons (two-column grid) and the courses (compact list), and a sticky CTA.
+    Every lesson, course and the CTA open the existing registration page. Filled by discover.js."""
     return '''<main class="dc-main" data-discover>
-      <section class="dc-video" aria-labelledby="dc-video-title" data-dc-video></section>
-      <section class="dc-courses" aria-labelledby="dc-courses-h">
-        <h2 class="dc-h" id="dc-courses-h">তোমার জন্য কোর্সসমূহ</h2>
-        <div class="chip-row h-scroll watch-chips" role="radiogroup" aria-label="ক্লাস বাছাই করো" data-dc-classes></div>
+      <img class="dc-logo" src="assets/shikho-logo.svg" alt="শিখো" width="70" height="36">
+      <h1 class="dc-hello">শেখা হোক আরও <em>সহজ ও মজার!</em></h1>
+      <div class="dc-filter">
+        <p class="dc-classes-label" id="dc-classes-label">তুমি কোন ক্লাসে পড়ো?</p>
+        <div class="chip-row h-scroll watch-chips dc-classes" role="radiogroup" aria-labelledby="dc-classes-label" data-dc-classes></div>
+      </div>
+      <section class="dc-sec dc-lessons" aria-labelledby="dc-lessons-h" data-dc-lessons-sec>
+        <h2 class="dc-h" id="dc-lessons-h">দেখে দেখে শেখো</h2>
+        <p class="dc-sub">মজার সব অ্যানিমেটেড লেসন</p>
+        <div class="dc-grid" data-dc-lessons></div>
+        <button type="button" class="dc-more" data-dc-more hidden>সব লেসন দেখো</button>
+      </section>
+      <section class="dc-sec dc-courses" aria-labelledby="dc-courses-h">
+        <h2 class="dc-h" id="dc-courses-h" data-dc-courses-h>তোমার জন্য কোর্সসমূহ</h2>
         <div class="dc-list" data-dc-courses></div>
       </section>
       <div class="pi-cta dc-cta">
         <a class="btn-primary btn-block" href="signup.html" data-dc-signup>শিখোতে শেখা শুরু করো</a>
+      </div>
+    </main>'''
+
+
+def lesson_page():
+    """Pre-registration lesson player (lesson.html?id=<YouTube id>[&class=6..10]), opened from a lesson on
+    discover.html: the real animated lesson from shikho.com, an end card leading to registration, the class's
+    other lessons (a horizontal card row), its courses (the discovery course list) and the sticky registration CTA. Filled by lesson.js."""
+    return '''<main class="ls-main" data-lesson>
+      <div class="ls-player" data-ls-player></div>
+      <div class="ls-info" data-ls-info></div>
+      <section class="ls-sec" aria-labelledby="ls-more-h" data-ls-more hidden>
+        <h2 class="dc-h" id="ls-more-h">আরও অ্যানিমেটেড লেসন</h2>
+        <div class="ls-row h-scroll" data-ls-list></div>
+      </section>
+      <section class="ls-sec" aria-labelledby="ls-courses-h" data-ls-courses hidden>
+        <h2 class="dc-h" id="ls-courses-h">তোমার জন্য কোর্সসমূহ</h2>
+        <div class="dc-list" data-ls-course-list></div>
+      </section>
+      <div class="pi-cta dc-cta">
+        <a class="btn-primary btn-block" href="signup.html">শিখোতে শেখা শুরু করো</a>
       </div>
     </main>'''
 

@@ -17,7 +17,7 @@
     // links don't). New students (no saved profile) land on discovery; registered ones keep the
     // existing start at registration.
     (function () {
-      if (/(signup|discover)\.html$/.test(location.pathname)) return;
+      if (/(signup|discover|lesson)\.html$/.test(location.pathname)) return;
       var nav = performance.getEntriesByType('navigation')[0];
       var fromApp = document.referrer && new URL(document.referrer).origin === location.origin;
       var registered = false;
