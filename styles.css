@@ -1492,6 +1492,8 @@ html[data-plan="free"] .mc-section--mine { display: none; } /* a free student ha
 .dc-filter .dc-classes { margin: 10px 0 0; padding: 0 16px; }
 .dc-sec { padding-top: 32px; }
 .dc-sec[hidden] { display: none; }
+.dc-empty { padding-left: 16px; padding-right: 16px; }
+.dc-empty[hidden] { display: none; }
 .dc-h { margin: 0; padding: 0 16px; color: var(--fold-charcoal); font: 600 18px/26px var(--font-fold); }
 .dc-sub { margin: 2px 0 0; padding: 0 16px; color: var(--fold-graphite); font: 400 13px/18px var(--font-fold); }
 /* Animated lessons: borderless cards, the thumbnail carries the colour. The subject sits above the title so every

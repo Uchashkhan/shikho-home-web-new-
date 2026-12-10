@@ -22,10 +22,14 @@
   // Classes 6-8 have none on the website yet, so their section is hidden; add them to the JSON (with level 'c6'..'c8') when they exist.
   const LEVEL = { ssc: { label: 'SSC', classes: ['9', '10', 'ssc'] }, hsc: { label: 'HSC', classes: ['hsc'] }, c6: { label: 'ক্লাস ৬', classes: ['6'] }, c7: { label: 'ক্লাস ৭', classes: ['7'] }, c8: { label: 'ক্লাস ৮', classes: ['8'] } };
   const LESSONS = (window.SHIKHO_ANIMATED_LESSONS || []).filter((l) => LEVEL[l.level]);
-  const lessonsFor = (cls) => LESSONS.filter((l) => LEVEL[l.level].classes.includes(cls));
+  const lessonsFor = (cls) => (cls === EMPTY_EXAMPLE ? [] : LESSONS.filter((l) => LEVEL[l.level].classes.includes(cls)));
 
   // Courses per class from shikho.com (on-sale, website order: data/courses-by-class.json via build.py).
-  const COURSES = window.SHIKHO_CLASS_COURSES || {};
+  const COURSES = { ...(window.SHIKHO_CLASS_COURSES || {}) };
+  // Prototype example of the empty state: ক্লাস ৭ is shown with no lessons and no courses (its real courses stay in
+  // data/courses-by-class.json). Set to null to show class 7's courses again.
+  const EMPTY_EXAMPLE = '7';
+  if (EMPTY_EXAMPLE) COURSES[EMPTY_EXAMPLE] = [];
 
   // ---------- State (kept for this visit so coming back from registration resumes) ----------
   let saved = {};
@@ -114,8 +118,14 @@
   });
 
   // ---------- Courses ----------
+  const emptyBox = main.querySelector('[data-dc-empty]');
   function renderCourses() {
-    main.querySelector('[data-dc-courses]').innerHTML = (COURSES[st.cls] || []).map((c) => `
+    const list = COURSES[st.cls] || [];
+    main.querySelector('[data-dc-courses-sec]').hidden = !list.length;
+    // a class with neither lessons nor courses: one empty state in their place
+    emptyBox.hidden = !!(list.length || lessonsFor(st.cls).length);
+    if (!emptyBox.hidden) emptyBox.querySelector('[data-dc-empty-title]').textContent = `${label(st.cls)}-এর অ্যানিমেটেড লেসন আর কোর্স আসছে শিগগিরই!`;
+    main.querySelector('[data-dc-courses]').innerHTML = list.map((c) => `
       <a class="dc-course" href="${esc(signupHref(c))}" data-dc-signup>
         <img src="${c.thumb}" alt="" width="112" height="63" loading="lazy">
         <span class="dc-course-body"><span class="dc-course-title">${esc(c.title)}</span><span class="dc-course-meta">${esc(c.meta)}</span></span>

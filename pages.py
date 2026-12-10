@@ -583,7 +583,14 @@ def discover_page():
         <div class="dc-grid" data-dc-lessons></div>
         <button type="button" class="dc-more" data-dc-more hidden>সব লেসন দেখো</button>
       </section>
-      <section class="dc-sec dc-courses" aria-labelledby="dc-courses-h">
+      <div class="dc-sec dc-empty" data-dc-empty role="status" hidden>
+        <div class="pi-empty">
+          <img src="assets/icons/empty-list.svg" alt="" width="64" height="64">
+          <p class="pi-empty-title" data-dc-empty-title>তোমার ক্লাসের অ্যানিমেটেড লেসন আর কোর্স আসছে শিগগিরই!</p>
+          <p>শিখোর শিক্ষকেরা তোমার জন্য সব সাজিয়ে নিচ্ছেন। তৈরি হলেই এখানে দেখতে পাবে।</p>
+        </div>
+      </div>
+      <section class="dc-sec dc-courses" aria-labelledby="dc-courses-h" data-dc-courses-sec>
         <h2 class="dc-h" id="dc-courses-h" data-dc-courses-h>তোমার জন্য কোর্সসমূহ</h2>
         <div class="dc-list" data-dc-courses></div>
       </section>
