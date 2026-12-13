@@ -13,10 +13,15 @@
           </div>
         </a>
       </div>
-      <div class="routine-tabs" role="tablist" aria-label="অ্যাক্টিভিটি">
-        <button type="button" class="routine-tab" role="tab" aria-selected="true" data-activity="">সকল অ্যাক্টিভিটি</button>
-        <button type="button" class="routine-tab" role="tab" aria-selected="false" data-activity="লেকচার ক্লাস">ক্লাস</button>
-        <button type="button" class="routine-tab" role="tab" aria-selected="false" data-activity="চ্যাপ্টার এক্সাম">চ্যাপ্টার এক্সাম</button>
+      <div class="routine-tabs-wrap" data-tabs-scroll>
+        <div class="routine-tabs" role="tablist" aria-label="অ্যাক্টিভিটি">
+          <button type="button" class="routine-tab" role="tab" aria-selected="true" data-activity="">সকল অ্যাক্টিভিটি</button>
+          <button type="button" class="routine-tab" role="tab" aria-selected="false" data-activity="লেকচার ক্লাস">ক্লাস</button>
+          <button type="button" class="routine-tab" role="tab" aria-selected="false" data-activity="চ্যাপ্টার এক্সাম">চ্যাপ্টার এক্সাম</button>
+          <button type="button" class="routine-tab" role="tab" aria-selected="false" data-activity="মডেল টেস্ট">মডেল টেস্ট</button>
+        </div>
+        <button type="button" class="routine-tabs-arrow is-start" data-tabs-arrow="-1" aria-label="আগের ট্যাব" tabindex="-1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" class="routine-tabs-arrow is-end" data-tabs-arrow="1" aria-label="আরও ট্যাব" tabindex="-1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
       <div class="routine-list" data-routine-list>
         <a href="watch.html?list=important&amp;v=2&amp;mode=class&amp;start=840" class="routine-card" data-activity="লেকচার ক্লাস" data-subject="ইংরেজী ১ম পত্র">
@@ -56,6 +61,34 @@
             <span class="routine-time"><span class="routine-clock"><img alt="" width="16" height="16" src="assets/routine/clock-cerise.svg"></span>08:00 pm</span>
             <i aria-hidden="true"></i>
             <span class="routine-dur">৪০ মিনিট</span>
+          </span>
+        </a>
+        <!-- MCQ-only model test: opens the test page -->
+        <a data-route="modelTest" href="#" class="routine-card" data-activity="মডেল টেস্ট" data-subject="সাধারণ গণিত">
+          <span class="routine-top">
+            <span class="subject-chip" data-subject-chip="সাধারণ গণিত">সাধারণ গণিত</span>
+            <span class="routine-kind"><span class="relative block size-[14px] shrink-0 overflow-clip" aria-hidden="true"><span class="absolute inset-[3.33%_11.11%_9.04%_6.67%]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/routine/mcq.svg"></span><span class="absolute bg-white inset-[65.89%_6.47%_3.33%_62.84%] overflow-clip rounded-[60px]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/routine/mcq-live.svg"><span class="absolute inset-[35%]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/routine/mcq-live-center.png"></span></span></span>মডেল টেস্ট</span>
+          </span>
+          <span class="routine-title">সাধারণ গণিত মডেল টেস্ট - ১</span>
+          <span class="routine-rule" aria-hidden="true"></span>
+          <span class="routine-when">
+            <span class="routine-time"><span class="routine-clock"><img alt="" width="16" height="16" src="assets/routine/clock-cerise.svg"></span>09:00 pm</span>
+            <i aria-hidden="true"></i>
+            <span class="routine-dur">০১ ঘন্টা</span>
+          </span>
+        </a>
+        <!-- CQ or MCQ + CQ model test: bKash cannot take the CQ photo upload, so it opens the "full experience" sheet (sheet.js) -->
+        <a data-sheet="full-experience" href="#" class="routine-card" data-activity="মডেল টেস্ট" data-subject="পদার্থবিজ্ঞান">
+          <span class="routine-top">
+            <span class="subject-chip" data-subject-chip="পদার্থবিজ্ঞান">পদার্থবিজ্ঞান</span>
+            <span class="routine-kind"><span class="relative block size-[14px] shrink-0 overflow-clip" aria-hidden="true"><span class="absolute inset-[3.33%_11.11%_9.04%_6.67%]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/routine/mcq.svg"></span><span class="absolute bg-white inset-[65.89%_6.47%_3.33%_62.84%] overflow-clip rounded-[60px]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/routine/mcq-live.svg"><span class="absolute inset-[35%]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="assets/routine/mcq-live-center.png"></span></span></span>মডেল টেস্ট</span>
+          </span>
+          <span class="routine-title">পদার্থবিজ্ঞান মডেল টেস্ট - ১</span>
+          <span class="routine-rule" aria-hidden="true"></span>
+          <span class="routine-when">
+            <span class="routine-time"><span class="routine-clock"><img alt="" width="16" height="16" src="assets/routine/clock-cerise.svg"></span>10:00 pm</span>
+            <i aria-hidden="true"></i>
+            <span class="routine-dur">০১ ঘন্টা</span>
           </span>
         </a>
         <p class="routine-empty" hidden>এই ট্যাবে আজ কোনো ক্লাস বা টেস্ট নেই</p>

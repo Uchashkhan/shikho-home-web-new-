@@ -221,6 +221,20 @@
     }));
   }
 
+  // Model test that can't run inside the mini app (it has CQ: bKash can't take the photo of written answers).
+  // bKash keeps students on its platform, so the sheet never says why and never names the app or the store:
+  // the CTA quietly opens the Shikho app's Play Store page, "later" closes the sheet.
+  const FULL_EXPERIENCE = 'https://play.google.com/store/apps/details?id=tech.shikho.android';
+  function fullExperience() {
+    open('মডেল টেস্ট', `
+      <div class="sheet-success sheet-info">
+        <span class="sheet-success-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9L12 3.5Z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z"/></svg></span>
+        <h3>সম্পূর্ণ অভিজ্ঞতায় টেস্টটি দাও</h3>
+      </div>
+      <a class="btn-primary btn-block" href="${FULL_EXPERIENCE}" target="_blank" rel="noopener" data-sheet-close>সম্পূর্ণ অভিজ্ঞতা নাও</a>
+      <button type="button" class="btn-secondary btn-block sheet-later" data-sheet-close>পরে দেখবো</button>`);
+  }
+
   // ---------- Triggers ----------
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-sheet]');
@@ -229,6 +243,7 @@
     const kind = el.dataset.sheet;
     if (kind === 'enroll') enroll(el);
     if (kind === 'switch-program') switchProgram();
+    if (kind === 'full-experience') fullExperience();
     if (kind === 'ai-package') aiPackage(Number(el.dataset.package ?? 2));
     if ((kind === 'program' || kind === 'trial') && el.closest('[data-title]')) {
       const c = el.closest('[data-title]').dataset;

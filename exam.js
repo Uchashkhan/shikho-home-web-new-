@@ -9,9 +9,16 @@
   const META = { subject: 'রসায়ন', chapter: 'পদার্থের গঠন', count: 10, minutes: 10 };
   // Opened from the routine it is that day's চ্যাপ্টার এক্সাম; from ফিচারস it stays প্র্যাকটিস কুইজ
   const type = new URLSearchParams(location.search).get('type');
-  if (type === 'chapter') {
-    document.querySelector('.appbar-title').textContent = 'চ্যাপ্টার এক্সাম';
-    document.title = 'চ্যাপ্টার এক্সাম | Shikho';
+  if (type === 'chapter' || type === 'model') {
+    const name = type === 'model' ? 'মডেল টেস্ট' : 'চ্যাপ্টার এক্সাম';
+    document.querySelector('.appbar-title').textContent = name;
+    document.title = `${name} | Shikho`;
+  }
+  // The routine's MCQ-only model test (সাধারণ গণিত মডেল টেস্ট - ১): 40 questions in 40 minutes, opened on its
+  // own first screen (Figma 442:5564 in Fold colours): pick a time slot, wait out the countdown, read the rules.
+  if (type === 'model') {
+    Object.assign(META, { subject: 'সাধারণ গণিত', chapter: 'মডেল টেস্ট - ১', count: 40, minutes: 40 });
+    document.querySelector('.appbar-title').textContent = 'সাধারণ গণিত মডেল টেস্ট - ১';
   }
   // A quiz built in quiz.html: its count, time and subjects; it starts straight away
   let built = null;
@@ -38,6 +45,13 @@
   const n = META.count;
   const exam = { step: 'intro', cur: 0, answers: Array(n).fill(null), visited: new Set(), left: META.minutes * 60, timer: 0, done: false };
 
+  // Model test slots. The first starts 2 days 5 h 3 min 32 s after the page opens (as in the design), the others at
+  // their gaps after it. The start button stays off until the picked slot begins.
+  const SLOTS = [['08.30am - 09.30am', 0], ['10.30am - 11.30am', 2], ['02.30pm - 03.30pm', 6], ['08.30pm - 09.30pm', 12]];
+  const firstAt = Date.now() + ((2 * 24 + 5) * 3600 + 3 * 60 + 32) * 1000;
+  const mt = { slot: 0, timer: 0 };
+  const startsAt = () => firstAt + SLOTS[mt.slot][1] * 3600000;
+
   const head = root.querySelector('[data-exam-head]');
   const body = root.querySelector('[data-exam-body]');
   const foot = root.querySelector('[data-exam-foot]');
@@ -61,6 +75,7 @@
       <span class="ex-timer${exam.left <= 60 ? ' low' : ''}" role="timer" aria-label="বাকি সময়"><img src="assets/exam-clock.svg" alt="" width="24" height="24"><span data-ex-timer>${mmss(exam.left)}</span></span></div>`;
 
   function render() {
+    if (exam.step === 'intro' && type === 'model') return renderModelIntro();
     if (exam.step === 'intro') {
       head.innerHTML = '';
       body.innerHTML = `
@@ -118,6 +133,49 @@
     foot.innerHTML = '<button type="button" class="btn-primary ex-btn ex-grow" data-ex="submit">সাবমিট করো</button>';
   }
 
+  function renderModelIntro() {
+    head.innerHTML = '';
+    const rule = (ic, text) => `<li><span class="mt-rule-ic" style="--ic:url(assets/model-test/${ic}.svg)" aria-hidden="true"></span>${text}</li>`;
+    body.innerHTML = `
+      <section class="mt-slots-sec" aria-labelledby="mt-slots-h">
+        <h2 class="mt-h" id="mt-slots-h">তুমি কোন সময়ে এক্সাম দিতে চাও</h2>
+        <div class="mt-slots" role="radiogroup" aria-labelledby="mt-slots-h">${SLOTS.map(([t], i) => `
+          <button type="button" class="mt-slot" role="radio" aria-checked="${i === mt.slot}" tabindex="${i === mt.slot ? 0 : -1}" data-mt-slot="${i}">${t}</button>`).join('')}</div>
+      </section>
+      <div class="mt-card mt-count">
+        <p>MCQ এক্সাম শুরু হতে সময় বাকি</p>
+        <div class="mt-count-row" role="timer" aria-label="এক্সাম শুরু হতে বাকি সময়" data-mt-count></div>
+      </div>
+      <div class="mt-card mt-stats">
+        <span class="mt-stats-ic"><img src="assets/model-test/exam.svg" alt="" width="29.4883" height="32"></span>
+        <span class="mt-stat"><small>MCQ প্রশ্ন</small><b>${bn(n)}টি</b></span>
+        <span class="mt-stat"><small>সময়</small><b>${bn(META.minutes)} মিনিট</b></span>
+      </div>
+      <section class="mt-card mt-rules">
+        <h2>টেস্টের নিয়মাবলী</h2>
+        <ul>
+          ${rule('wifi', 'তোমার ইন্টারনেট কানেকশন ঠিক আছে কিনা দেখে নাও।')}
+          ${rule('check', 'MCQ এর সঠিক উত্তরটি সিলেক্ট করে এগিয়ে যাও।')}
+          ${rule('pencil', 'পরীক্ষা শুধু একবারই দিতে পারবে এবং নির্ধারিত সময়ের মধ্যে পরীক্ষা শেষ করে উত্তরপত্র সাবমিট করতে হবে।')}
+          ${rule('timer', 'পরীক্ষা শুরুর আগে রাফখাতা, কলম, ক্যালকুলেটরসহ দরকারি উপকরণগুলো সাথে নাও।')}
+        </ul>
+      </section>`;
+    foot.innerHTML = '<button type="button" class="btn-primary ex-btn mt-start" data-ex="start" disabled>এক্সাম শুরু করো</button>';
+    tickCountdown();
+    clearInterval(mt.timer);
+    mt.timer = setInterval(tickCountdown, 1000);
+  }
+
+  function tickCountdown() {
+    const box = body.querySelector('[data-mt-count]');
+    if (!box) return clearInterval(mt.timer);
+    let left = Math.max(0, Math.round((startsAt() - Date.now()) / 1000));
+    const parts = [[Math.floor(left / 86400), 'দিন'], [Math.floor(left / 3600) % 24, 'ঘণ্টা'], [Math.floor(left / 60) % 60, 'মিনিট'], [left % 60, 'সেকেন্ড']];
+    box.innerHTML = parts.map(([v, u]) => `<span class="mt-unit"><b>${bn(pad(v))}</b>${u}</span>`).join('');
+    foot.querySelector('.mt-start').disabled = left > 0;
+    if (!left) clearInterval(mt.timer);
+  }
+
   // dir 1 slides in from the right (forward), -1 from the left (back)
   function setStep(step, dir = 1) {
     exam.step = step;
@@ -163,17 +221,25 @@
     if (goEl) { const to = Number(goEl.dataset.exGo); const dir = to < exam.cur ? -1 : 1; exam.cur = to; return setStep('q', exam.step === 'grid' ? -1 : dir); }
     const pick = e.target.closest('[data-ex-pick]');
     if (pick) { exam.answers[exam.cur] = Number(pick.dataset.exPick); render(); return body.querySelector(`[data-ex-pick="${pick.dataset.exPick}"]`)?.focus(); }
+    const slot = e.target.closest('[data-mt-slot]');
+    if (slot) { mt.slot = Number(slot.dataset.mtSlot); renderModelIntro(); return body.querySelector(`[data-mt-slot="${mt.slot}"]`).focus(); }
     const act = e.target.closest('[data-ex]')?.dataset.ex;
     if (!act) return;
-    if (act === 'start') { exam.timer = setInterval(tickTimer, 1000); setStep('q'); }
+    if (act === 'start') { clearInterval(mt.timer); exam.timer = setInterval(tickTimer, 1000); setStep('q'); }
     if (act === 'prev' && exam.cur > 0) { exam.cur--; setStep('q', -1); }
     if (act === 'next') { if (exam.cur < n - 1) { exam.cur++; setStep('q'); } else setStep('grid'); }
     if (act === 'grid') setStep('grid');
     if (act === 'submit') submit();
   });
 
-  // Options: arrow keys move between answers (radio group behaviour)
+  // Options: arrow keys move between answers (radio group behaviour); the same for the model test's slots
   body.addEventListener('keydown', (e) => {
+    const sl = e.target.closest('[data-mt-slot]');
+    if (sl && ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      const k = (Number(sl.dataset.mtSlot) + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + SLOTS.length) % SLOTS.length;
+      return body.querySelector(`[data-mt-slot="${k}"]`).click();
+    }
     const opt = e.target.closest('[data-ex-pick]');
     if (!opt || !['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
     e.preventDefault();

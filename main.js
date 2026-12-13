@@ -29,6 +29,7 @@
     admission: { path: '/student/profile?selected=2', local: 'profile-info.html?tab=admission' },
     practiceQuiz: { path: null, local: 'quiz.html' }, // build the quiz first (Figma 180:18267), then exam.html
     chapterExam: { path: null, local: 'exam.html?type=chapter' }, // same test journey, opened from the routine
+    modelTest: { path: null, local: 'exam.html?type=model' }, // the routine's মডেল টেস্ট, same test journey
     routine: { path: '/student/routine', local: 'routine.html' },
     calendar: { path: '/student/calendar', local: 'calendar.html' },
     liveClass: { path: '/student/live-class', local: 'live.html' },
@@ -522,9 +523,29 @@
       });
       list.querySelector('.routine-empty').hidden = shown > 0;
     };
+    // The tabs scroll sideways when they don't fit: a fade on the side that has more, and the picked tab is scrolled into view
+    const wrap = list.closest('section').querySelector('[data-tabs-scroll]');
+    const row = wrap?.querySelector('.routine-tabs');
+    const edges = () => {
+      if (!row) return;
+      const max = row.scrollWidth - row.clientWidth;
+      wrap.classList.toggle('has-more-start', row.scrollLeft > 2);
+      wrap.classList.toggle('has-more-end', row.scrollLeft < max - 2);
+    };
+    row?.addEventListener('scroll', edges, { passive: true });
+    // the arrow on the faded side scrolls the row most of a screen that way
+    wrap?.addEventListener('click', (e) => {
+      const arrow = e.target.closest('[data-tabs-arrow]');
+      if (!arrow) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollBy({ left: Number(arrow.dataset.tabsArrow) * row.clientWidth * 0.7, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    addEventListener('resize', edges);
+    edges();
     const pick = (t) => {
       tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
       apply(t.dataset.activity);
+      t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => pick(t));
