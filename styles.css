@@ -644,9 +644,18 @@ html.sheet-open { overflow: hidden; }
 .sheet-success-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--fold-frost); color: var(--fold-emerald); }
 .sheet-success h3 { margin: 14px 0 0; color: var(--fold-charcoal); font: 600 18px/28px var(--font-fold); }
 .sheet-success p { margin: 6px 0 0; color: var(--fold-graphite); font: 400 14px/20px var(--font-fold); text-wrap: balance; }
-.sheet-info .sheet-success-ic { background: var(--fold-bloom); color: var(--fold-cerise); }
+.sheet-info { padding: 20px 8px 0; }
+.sheet-info .sheet-success-ic { width: 64px; height: 64px; background: var(--fold-bloom); color: var(--fold-cerise); }
+.sheet-info .sheet-success-ic svg { width: 30px; height: 30px; }
+.sheet-info h3 { margin-top: 20px; font-size: 17px; line-height: 26px; }
+.sheet-info p { max-width: 290px; margin-top: 4px; line-height: 22px; }
 .sheet-info + .btn-primary { margin-top: 20px; }
-.sheet-later { width: 100%; margin-top: 8px; }
+.sheet-store { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--fold-slate); color: var(--fold-dark); font: 400 13px/24px var(--font-fold); text-align: center; }
+.sheet-store b { color: var(--fold-charcoal); font-weight: 700; font-size: 14px; }
+.sheet-store + .btn-primary { margin-top: 20px; height: 48px; font-size: 15px; }
+.sheet-copy { position: relative; display: inline-grid; place-items: center; width: 20px; height: 20px; margin: 0 0 0 2px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--fold-cerise); vertical-align: -4px; cursor: pointer; }
+.sheet-copy::before { content: ''; position: absolute; width: 44px; height: 44px; } /* bigger tap area */
+.sheet-copy.is-done { color: var(--fold-emerald); }
 
 /* ---------- Video player (watch.html) ---------- */
 .watch-main { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }

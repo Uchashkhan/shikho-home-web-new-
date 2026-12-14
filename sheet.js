@@ -222,21 +222,45 @@
   }
 
   // Model test that can't run inside the mini app (it has CQ: bKash can't take the photo of written answers).
-  // bKash keeps students on its platform, so the sheet never says why and never names the app or the store:
-  // the CTA quietly opens the Shikho app's Play Store page, "later" closes the sheet.
-  const FULL_EXPERIENCE = 'https://play.google.com/store/apps/details?id=tech.shikho.android';
+  // The sheet names the Shikho app and how to find it, but never links out of bKash: "ঠিক আছে" only closes it.
+  const COPY_IC = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
+  const DONE_IC = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  // Copy "Shikho" so the student can paste it into the store's search (no link out of bKash).
+  // The clipboard API can be blocked inside the bKash webview, so a hidden textarea is the fallback.
+  async function copyText(btn) {
+    const text = btn.dataset.copy;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
+      const t = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+      t.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+      document.body.append(t);
+      t.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove();
+    }
+    if (!ok) return window.ShikhoToast?.('কপি করা যায়নি, “Shikho” লিখে সার্চ করো'); // success shows on the chip itself
+    btn.innerHTML = DONE_IC;
+    btn.classList.add('is-done');
+    btn.setAttribute('aria-label', 'কপি হয়েছে');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.innerHTML = COPY_IC; btn.classList.remove('is-done'); btn.setAttribute('aria-label', 'Shikho কপি করো'); }, 2000);
+  }
+
   function fullExperience() {
     open('মডেল টেস্ট', `
       <div class="sheet-success sheet-info">
-        <span class="sheet-success-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9L12 3.5Z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z"/></svg></span>
-        <h3>সম্পূর্ণ অভিজ্ঞতায় টেস্টটি দাও</h3>
+        <span class="sheet-success-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 6.5v6.5M9.5 10.5 12 13l2.5-2.5M10.5 18h3"/></svg></span>
+        <h3>টেস্টটি দিতে <span translate="no">Shikho</span> অ্যাপ ইনস্টল করো</h3>
+        <p>টাইমার, রেজাল্ট আর সমাধানসহ পুরো মডেল টেস্টের অভিজ্ঞতা পাবে <span translate="no">Shikho</span> অ্যাপে।</p>
       </div>
-      <a class="btn-primary btn-block" href="${FULL_EXPERIENCE}" target="_blank" rel="noopener" data-sheet-close>সম্পূর্ণ অভিজ্ঞতা নাও</a>
-      <button type="button" class="btn-secondary btn-block sheet-later" data-sheet-close>পরে দেখবো</button>`);
+      <p class="sheet-store">Play Store-এ <b translate="no">Shikho</b><button type="button" class="sheet-copy" data-copy="Shikho" aria-label="Shikho কপি করো">${COPY_IC}</button> লিখে সার্চ করো</p>
+      <button type="button" class="btn-primary btn-block" data-sheet-close>ঠিক আছে</button>`);
   }
 
   // ---------- Triggers ----------
   document.addEventListener('click', (e) => {
+    const cp = e.target.closest('[data-copy]');
+    if (cp) return copyText(cp);
     const el = e.target.closest('[data-sheet]');
     if (!el) return;
     e.preventDefault();
